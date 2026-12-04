@@ -15,13 +15,14 @@ namespace CaroOnline.Server
             InitializeComponent();
 
             // Khởi tạo Database
-            database = new Database();
+            var settings = ServerSettings.Load();
+            database = new Database(settings.ConnectionString);
 
             // Khởi tạo Auth Server
-            authServer = new AuthServer(database);
+            authServer = new AuthServer(database, settings.AuthPort);
 
             // Khởi tạo Game Server (đa phòng)
-            server = new ServerSocketManager();
+            server = new ServerSocketManager(settings);
             server.Database = database;
 
             // Nhận log từ Auth Server
@@ -63,7 +64,7 @@ namespace CaroOnline.Server
         private void UpdateInfoLabel(int roomCount)
         {
             label1.Text =
-                $"Auth: {AuthServer.Port} | Game: {server.Port} | " +
+                $"Auth: {authServer.Port} | Game: {server.Port} | " +
                 $"Phòng: {roomCount}/{server.MaxRooms}";
         }
 
@@ -131,7 +132,7 @@ namespace CaroOnline.Server
                 authServer.Start();
 
                 Server_LogReceived(
-                    $"Auth Server đang chạy tại cổng {AuthServer.Port}."
+                    $"Auth Server đang chạy tại cổng {authServer.Port}."
                 );
 
                 // Khởi động Game Server (đa phòng)

@@ -5,7 +5,7 @@ namespace CaroOnline.Winforms
 {
     public static class AuthService
     {
-        public const int AuthPort = 9000;
+        public static readonly int AuthPort = ClientNetworkSettings.Load().AuthPort;
 
         public static string CurrentUsername { get; private set; } = "";
         public static string CurrentRole { get; private set; } = "";

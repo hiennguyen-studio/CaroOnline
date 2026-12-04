@@ -14,6 +14,10 @@ namespace CaroOnline.Server
 
         public string ListenAddress { get; set; } = "0.0.0.0";
         public int Port { get; set; } = 9999;
+        public int AuthPort { get; set; } = 9000;
+
+        // Chuỗi kết nối SQL Server; chỉ đặt trong appsettings.json (không commit)
+        public string ConnectionString { get; set; } = "";
         public int MaxConnections { get; set; } = 15;
 
         // Số trận (phòng) được chạy cùng lúc
@@ -72,6 +76,8 @@ namespace CaroOnline.Server
                 throw new InvalidDataException("ListenAddress must be a valid IP address.");
             if (Port is < 1 or > 65535)
                 throw new InvalidDataException("Port must be between 1 and 65535.");
+            if (AuthPort is < 1 or > 65535 || AuthPort == Port)
+                throw new InvalidDataException("AuthPort must be between 1 and 65535 and differ from Port.");
             if (MaxConnections is < 2 or > 256)
                 throw new InvalidDataException("MaxConnections must be between 2 and 256.");
             if (MaxRooms is < 1 or > 128)

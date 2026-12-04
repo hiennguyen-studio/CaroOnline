@@ -6,7 +6,7 @@ namespace CaroOnline.Server;
 
 public class AuthServer
 {
-    public const int Port = 9000;  
+    public int Port { get; }
 
     private readonly Database db;
     private TcpListener? listener;
@@ -14,7 +14,11 @@ public class AuthServer
 
     public event Action<string>? Log;
 
-    public AuthServer(Database database) => db = database;
+    public AuthServer(Database database, int port)
+    {
+        db = database;
+        Port = port;
+    }
 
     private static string B64(string s) => Convert.ToBase64String(Encoding.UTF8.GetBytes(s));
     private static string UnB64(string s) => Encoding.UTF8.GetString(Convert.FromBase64String(s));

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Server/CaroOnline.Server.csproj" Id="3cf33eab-611e-4214-8616-fc86156b4fa3" />
+  <Project Path="Client/CaroOnline.Winforms.csproj" />
+</Solution>
