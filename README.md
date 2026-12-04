@@ -157,26 +157,44 @@ File mẫu đã trỏ tới LocalDB bằng tài khoản Windows, nên trên máy
 
 Địa chỉ server cũng có thể nhập trực tiếp trên màn hình đăng nhập.
 
-## Cách chạy
+## Cách chạy (từ lúc clone)
 
-```powershell
-cd Code
-dotnet build CaroOnline.slnx
-```
+Mọi lệnh dưới đây chạy trong PowerShell, **tại thư mục gốc của repo** (thư mục chứa `README.md`).
 
-1. Chạy Server:
+1. Clone repo:
+
+   ```powershell
+   git clone https://github.com/hiennguyen-studio/CaroOnline.git
+   cd CaroOnline
+   ```
+2. Tạo database trên LocalDB:
+
+   ```powershell
+   sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i Code/Server/data/CaroOnlineDB.sql
+   ```
+
+   Nếu máy không có `sqlcmd`: mở `Code/Server/data/CaroOnlineDB.sql` bằng SSMS hoặc Visual Studio (SQL Server Object Explorer, server `(localdb)\MSSQLLocalDB`) rồi Execute, hoặc cài bằng `winget install sqlcmd`.
+3. Tạo file cấu hình Server từ file mẫu (đã trỏ sẵn tới LocalDB):
+
+   ```powershell
+   Copy-Item Code/Server/appsettings.example.json Code/Server/appsettings.json
+   ```
+4. Build:
+
+   ```powershell
+   dotnet build Code/CaroOnline.slnx
+   ```
+5. Chạy Server, rồi bấm **START SERVER**. Log phải hiện "Kết nối SQL Server thành công", Auth Server cổng 9000 và Game Server cổng 9999:
 
    ```powershell
    dotnet run --project Code/Server
    ```
-
-   Bấm **START SERVER**; Auth Server (9000) và Game Server (9999) bắt đầu lắng nghe.
-2. Chạy một hoặc nhiều Client (mỗi người chơi/khán giả một tiến trình):
+6. Mở **một cửa sổ PowerShell mới** (cửa sổ cũ đang chạy Server), `cd` vào thư mục repo và chạy Client. Mỗi người chơi hoặc khán giả là một Client, mỗi Client một cửa sổ PowerShell:
 
    ```powershell
    dotnet run --project Code/Client
    ```
-3. Trên Client: nhập địa chỉ server, đăng ký hoặc đăng nhập, vào sảnh để thách đấu hoặc xem trận.
+7. Trên màn hình đăng nhập: IP máy để `127.0.0.1:9999`, đăng nhập bằng tài khoản demo (`admin`, `player1`, `player2`, mật khẩu `123456`) hoặc đăng ký tài khoản mới, rồi vào sảnh để thách đấu hoặc xem trận.
 
 Khi chạy khác máy: mở cổng 9000 và 9999 trên firewall của máy Server, đặt `ServerAddress` của Client là IP LAN của máy Server.
 
