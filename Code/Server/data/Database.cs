@@ -18,12 +18,14 @@ namespace CaroOnline.Server
 
     public class Database
     {
-        private readonly string connectionString =
-            "Server=100.103.157.39,1433;" +
-            "Database=CaroOnlineDB;" +
-            "User Id=tk;" +
-            "Password=mk;" +
-            "TrustServerCertificate=True;";
+        private readonly string connectionString;
+
+        public Database(string connectionString)
+        {
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new InvalidDataException("Thiếu ConnectionString trong appsettings.json (copy từ appsettings.example.json).");
+            this.connectionString = connectionString;
+        }
 
         // Hash SHA256 (hex in hoa), khớp với HASHBYTES trong SQL
         public static string Hash(string input) =>

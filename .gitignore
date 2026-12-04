@@ -122,3 +122,6 @@ release/
 .cache/
 tmp/
 temp/
+
+# Server config chứa chuỗi kết nối DB (dùng appsettings.example.json làm mẫu)
+Code/Server/appsettings.json

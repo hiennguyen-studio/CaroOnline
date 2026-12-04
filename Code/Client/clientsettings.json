@@ -1,6 +1,7 @@
 {
   "ServerAddress": "127.0.0.1",
   "ServerPort": 9999,
+  "AuthPort": 9000,
   "ConnectTimeoutSeconds": 10,
   "MaxFrameBytes": 65536
 }
